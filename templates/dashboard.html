@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDS Live - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #FAF9F6; }
+        .sidebar-item-active { background-color: #F3E8E2; border-radius: 8px; color: #7C4D32; }
+        .card-shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .animate-pulse-slow { animation: pulse-green 2s infinite; }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="w-64 border-r bg-white flex flex-col p-6 flex-shrink-0">
+        <div class="flex items-center gap-2 mb-10">
+            <div class="w-8 h-8 bg-[#936348] rounded-md flex items-center justify-center text-white">
+                <i data-lucide="shield-check"></i>
+            </div>
+            <h1 class="text-xl font-bold text-[#7C4D32]">IDS Live</h1>
+        </div>
+
+        <nav class="space-y-2 flex-grow">
+            <a href="/dashboard" class="flex items-center gap-3 p-3 sidebar-item-active font-semibold">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="/history" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800 transition">
+                <i data-lucide="history" class="w-5 h-5"></i> Event History
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
+                <i data-lucide="list-checks" class="w-5 h-5"></i> Rules
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Logs
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i> Threat Intelligence
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
+                <i data-lucide="settings" class="w-5 h-5"></i> Settings
+            </a>
+        </nav>
+
+        <div class="pt-6 border-t flex items-center gap-3">
+            <div class="w-10 h-10 bg-[#E5D5CB] rounded-full flex items-center justify-center text-[#7C4D32] font-bold">JD</div>
+            <div>
+                <p class="text-sm font-bold text-gray-800">John Doe</p>
+                <p class="text-xs text-gray-500">SecOps Analyst</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        
+        <header class="h-16 border-b bg-white flex items-center justify-between px-8 flex-shrink-0">
+            <input type="text" placeholder="Search logs, IPs or alerts..."
+                class="w-96 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-sm">
+
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-green-50 text-green-600 px-3 py-1 rounded-full border border-green-100">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow"></span>
+                    <span class="text-xs font-bold uppercase">Live Monitoring</span>
+                </div>
+                <a href="/history" class="bg-[#936348] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                    <i data-lucide="history" class="w-4 h-4"></i> View History
+                </a>
+                <button class="border border-gray-200 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+                </button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-8">
+            <div class="max-w-[1400px] mx-auto space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border card-shadow">
+                        <p class="text-sm text-gray-400">Total Packets</p>
+                        <h2 class="text-3xl font-bold mt-2">1,240,582</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border card-shadow">
+                        <p class="text-sm text-gray-400">Suspicious Activities</p>
+                        <h2 class="text-3xl font-bold mt-2 text-orange-500">42</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border card-shadow">
+                        <p class="text-sm text-gray-400">Active Alerts</p>
+                        <h2 class="text-3xl font-bold mt-2 text-red-500">12</h2>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border card-shadow">
+                        <p class="text-sm text-gray-400">Network Status</p>
+                        <h2 class="text-3xl font-bold mt-2 text-green-600">Stable</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl border card-shadow">
+                        <h3 class="font-bold mb-4">Traffic Throughput</h3>
+                        <div class="h-80">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl border card-shadow flex flex-col">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold">Recent Alerts</h3>
+                            <button class="text-xs text-gray-400 hover:text-gray-600">Clear all</button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-red-500 bg-red-50 p-4 rounded shadow-sm">
+                                <div class="flex justify-between text-[10px] font-bold text-red-600 mb-1">
+                                    <span>HIGH SEVERITY</span>
+                                    <span>11:04:22 AM</span>
+                                </div>
+                                <p class="font-bold text-sm text-gray-800">Unauthorized Access Attempt</p>
+                                <p class="text-xs text-gray-500 mt-1">Brute force attack detected on SSH service from 185.122.45.10</p>
+                                <div class="mt-3 flex gap-2">
+                                    <button class="bg-red-600 text-white text-[10px] px-2 py-1 rounded">Block IP</button>
+                                    <button class="border border-gray-200 text-gray-600 text-[10px] px-2 py-1 rounded">Details</button>
+                                </div>
+                            </div>
+
+                            <div class="border-l-4 border-orange-500 bg-orange-50 p-4 rounded shadow-sm">
+                                <div class="flex justify-between text-[10px] font-bold text-orange-600 mb-1">
+                                    <span>MEDIUM SEVERITY</span>
+                                    <span>10:58:15 AM</span>
+                                </div>
+                                <p class="font-bold text-sm text-gray-800">TCP Port Scan</p>
+                                <p class="text-xs text-gray-500 mt-1">Nmap scan signature detected targeting internal subnet 10.0.0.x</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> </div>
+        </div>
+    </main>
+    <script>
+        // Lucide Icons initialization
+        lucide.createIcons();
+
+        // Chart.js Configuration
+        const ctx = document.getElementById('trafficChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['10:00', '10:10', '10:20', '10:30', '10:40', '10:50'],
+                datasets: [{
+                    label: 'PPS (Packets Per Second)',
+                    data: [120, 190, 150, 250, 180, 220],
+                    borderColor: '#936348',
+                    backgroundColor: 'rgba(147, 99, 72, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

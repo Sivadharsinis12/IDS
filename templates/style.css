@@ -1,0 +1,390 @@
+/* =========================
+   GLOBAL RESET & VARIABLES
+   ========================= */
+
+:root {
+  --bg-main: #faf7f2;
+  --bg-card: #ffffff;
+  --primary: #8b5a2b;
+  --primary-dark: #73471f;
+  --text-main: #1f1f1f;
+  --text-muted: #7a6f66;
+  --border-soft: #ece6de;
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* =========================
+   NAVBAR (Landing Page)
+   ========================= */
+
+.navbar {
+  background: #fff;
+  padding: 18px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+
+.navbar nav a {
+  margin-right: 24px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.navbar nav a:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-main);
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  padding: 90px 80px;
+  align-items: center;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero-text p {
+  font-size: 17px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+.hero-img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* =========================
+   SIDEBAR (Dashboard)
+   ========================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: #fff;
+  padding: 28px 22px;
+  border-right: 1px solid var(--border-soft);
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--bg-main);
+  color: var(--primary);
+}
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+
+.main {
+  margin-left: 260px;
+  padding: 36px 44px;
+}
+
+.main h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+/* =========================
+   STAT CARDS
+   ========================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 36px;
+}
+
+.card {
+  background: var(--bg-card);
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card small {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card b {
+  font-size: 28px;
+  display: block;
+  margin-top: 6px;
+}
+
+/* Status colors */
+.card.success b { color: var(--success); }
+.card.warning b { color: var(--warning); }
+.card.danger b  { color: var(--danger); }
+
+/* =========================
+   CHART CONTAINER
+   ========================= */
+
+.chart-box {
+  background: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 36px;
+}
+
+/* =========================
+   ALERT LIST
+   ========================= */
+
+.alert {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid;
+}
+
+.alert.high {
+  border-color: var(--danger);
+}
+
+.alert.medium {
+  border-color: var(--warning);
+}
+
+.alert.low {
+  border-color: var(--info);
+}
+
+.alert-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.alert-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* =========================
+   EVENT HISTORY TABLE
+   ========================= */
+
+.table-box {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: var(--bg-main);
+}
+
+th, td {
+  padding: 16px 18px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+tr:not(:last-child) {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* =========================
+   SEVERITY BADGES
+   ========================= */
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.low {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.critical {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+/* =========================
+   ACTION BUTTONS
+   ========================= */
+
+.btn-small {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.main-layout {
+  display: flex;
+  gap: 24px;
+}
+
+.event-table {
+  flex: 3;
+}
+
+.detail-panel {
+  flex: 1.4;
+}body {
+  background: #faf7f2;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+  padding: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+tr {
+  background: #fff;
+  border-radius: 12px;
+}
+.badge-critical { background:#ffe5e5; color:#c1121f; }
+.badge-high     { background:#fff1d6; color:#b45309; }
+.badge-medium   { background:#fff7cc; color:#92400e; }
+.badge-low      { background:#e6f0ff; color:#1d4ed8; }
+
+

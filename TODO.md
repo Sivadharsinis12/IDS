@@ -1,0 +1,5 @@
+- [x] Modify backend/ids_engine.py to make run_engine yield events for flows and alerts
+- [x] Modify app.py to remove Scapy, import simulated engine, add SocketIO, routes, and background thread
+- [x] Modify templates/dashboard.html to include SocketIO script
+- [x] Modify templates/dashboard.js to add SocketIO listeners for new_flow and new_alert
+- [x] Test the app by running app.py to ensure no Scapy errors and real-time updates

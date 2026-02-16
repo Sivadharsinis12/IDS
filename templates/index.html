@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IDS Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#faf9f7;
+  --card:#ffffff;
+  --primary:#9c5b2c;
+  --primary-dark:#7b4521;
+  --text:#1f1f1f;
+  --muted:#6f6f6f;
+  --border:#e7e4df;
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+section{
+  padding:90px 8%;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-tag{
+  text-align:center;
+  font-size:12px;
+  letter-spacing:1.4px;
+  color:var(--primary);
+  font-weight:600;
+}
+
+.section-heading{
+  text-align:center;
+  font-size:36px;
+  margin:14px 0;
+}
+
+.section-desc{
+  max-width:760px;
+  margin:0 auto 60px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* ===== FEATURES ===== */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:24px;
+}
+
+.feature-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px 26px;
+  transition:.2s ease;
+}
+
+.feature-card:hover{
+  transform:translateY(-4px);
+}
+
+.icon-box{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:#f3eee9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+}
+
+.feature-card h3{
+  font-size:16px;
+  margin:16px 0 10px;
+}
+
+.feature-card p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* ===== PRICING ===== */
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.price-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px 34px;
+  text-align:center;
+  position:relative;
+}
+
+.price-card.featured{
+  border:2px solid var(--primary);
+}
+
+.badge{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--primary);
+  color:white;
+  font-size:11px;
+  padding:4px 12px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+.price{
+  font-size:42px;
+  font-weight:700;
+  margin:16px 0;
+}
+
+.price span{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.features-list{
+  list-style:none;
+  padding:0;
+  margin:30px 0;
+}
+
+.features-list li{
+  font-size:14px;
+  margin:12px 0;
+}
+
+.check{
+  color:var(--primary);
+  margin-right:6px;
+}
+
+.btn-primary-card{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 28px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid var(--border);
+  padding:12px 28px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== CTA ===== */
+.bottom-cta{
+  background:#f4efe9;
+  border-radius:24px;
+  padding:80px 10%;
+  text-align:center;
+}
+
+.bottom-cta h2{
+  font-size:42px;
+}
+
+.bottom-cta p{
+  max-width:720px;
+  margin:18px auto 36px;
+  color:var(--muted);
+}
+
+.cta-btns{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+.btn-primary-large{
+  background:var(--primary);
+  color:white;
+  padding:14px 34px;
+  border:none;
+  border-radius:14px;
+  font-weight:600;
+}
+
+.btn-secondary-large{
+  background:white;
+  border:1px solid var(--border);
+  padding:14px 34px;
+  border-radius:14px;
+  font-weight:600;
+}.hero{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:60px;
+  padding:100px 8%;
+  align-items:center;
+}
+
+.hero h1{
+  font-size:48px;
+  line-height:1.15;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:16px;
+  color:var(--muted);
+  line-height:1.6;
+  max-width:520px;
+}
+
+.hero-buttons{
+  margin-top:28px;
+  display:flex;
+  gap:16px;
+}
+
+.hero-right img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+}.hero{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-right img{
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}.btn-secondary-large{
+  color: #000000;        /* black text */
+  border: 1px solid #000;
+  background: transparent;
+  font-weight: 600;
+}
+
+.btn-secondary-large:hover{
+  background: #000;
+  color: #ffffff;        /* optional: white on hover */
+}
+
+
+
+</style>
+</head>
+
+<body>
+<section class="hero">
+  <div class="hero-left">
+    <h1>Intrusion Detection System for Real-Time Network Security</h1>
+    <p>
+      Protect your infrastructure with advanced ML-driven analysis and instant
+      threat mitigation. Monitor your network traffic with precision and confidence.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="/dashboard" class="btn-primary-large">Start Free Trial</a>
+      <a href="#" class="btn-secondary-large">Watch Demo</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+  <img src="{{ url_for('static', filename='images/hero.jpeg') }}" 
+       alt="Network Security Visualization">
+</div>
+
+</section>
+<nav class="space-y-2 flex-grow">
+    <a href="/dashboard" class="flex items-center gap-3 p-3 sidebar-item-active font-semibold">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+    </a>
+    <a href="/history" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800 transition">
+        <i data-lucide="history" class="w-5 h-5"></i> Event History
+    </a>
+</nav>
+
+<!-- FEATURES -->
+<section>
+  <p class="section-tag">MODERN SECURITY STACK</p>
+  <h2 class="section-heading">Intelligent Visibility for Distributed Networks</h2>
+  <p class="section-desc">
+    Our platform provides comprehensive coverage against modern cyber threats through real-time analysis and automated response.
+  </p>
+
+  <div class="features-grid">
+    <div class="feature-card"><div class="icon-box">📊</div><h3>Real-Time Monitoring</h3><p>Live packet inspection and traffic visualization.</p></div>
+    <div class="feature-card"><div class="icon-box">⚙️</div><h3>Custom Rules Engine</h3><p>Tailor detection logic to your environment.</p></div>
+    <div class="feature-card"><div class="icon-box">🧠</div><h3>ML Analysis</h3><p>Detect zero-day threats with AI.</p></div>
+    <div class="feature-card"><div class="icon-box">🔔</div><h3>Instant Alerts</h3><p>Immediate multi-channel notifications.</p></div>
+    <div class="feature-card"><div class="icon-box">🕒</div><h3>Incident History</h3><p>Forensics-ready historical logs.</p></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <h2 class="section-heading">Choose Your Plan</h2>
+  <p class="section-desc">Simple, transparent pricing for teams of all sizes.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <div class="price">$0 <span>/mo</span></div>
+      <button class="btn-outline">Start Free</button>
+      <ul class="features-list">
+        <li><span class="check">✔</span>Basic monitoring</li>
+        <li><span class="check">✔</span>5 custom rules</li>
+        <li><span class="check">✔</span>Email alerts</li>
+      </ul>
+    </div>
+
+    <div class="price-card featured">
+      <div class="badge">MOST POPULAR</div>
+      <h3>Professional</h3>
+      <div class="price">$99 <span>/mo</span></div>
+      <button class="btn-primary-card">Go Pro</button>
+      <ul class="features-list">
+        <li><span class="check">✔</span>ML behavior analysis</li>
+        <li><span class="check">✔</span>Unlimited rules</li>
+        <li><span class="check">✔</span>Priority support</li>
+        <li><span class="check">✔</span>SMS & Webhooks</li>
+      </ul>
+    </div>
+
+    <div class="price-card">
+      <h3>Enterprise</h3>
+      <div class="price">$499 <span>/mo</span></div>
+      <button class="btn-outline">Contact Sales</button>
+      <ul class="features-list">
+        <li><span class="check">✔</span>Full forensics & audit</li>
+        <li><span class="check">✔</span>Custom API integration</li>
+        <li><span class="check">✔</span>Dedicated manager</li>
+        <li><span class="check">✔</span>99.99% SLA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="bottom-cta">
+    <h2>Experience the Power of Intelligent Security</h2>
+    <p>Join thousands of professionals who trust IDS Monitor for real-time defense.</p>
+    <div class="cta-btns">
+      <button class="btn-primary-large">Get Started Now</button>
+      <button class="btn-secondary-large">Book a Demo</button>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDS Sentinel - Event History</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #FAF9F6; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        .sidebar-item-active { background-color: #F3E8E2; color: #7C4D32; border-radius: 8px; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="w-64 border-r bg-white flex flex-col p-6 flex-shrink-0">
+        <div class="flex items-center gap-2 mb-10">
+            <div class="w-8 h-8 bg-[#936348] rounded-md flex items-center justify-center text-white">
+                <i data-lucide="shield-check"></i>
+            </div>
+            <h1 class="text-xl font-bold text-[#7C4D32]">IDS Sentinel</h1>
+        </div>
+        <nav class="space-y-2 flex-grow">
+            <a href="/dashboard" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
+            </a>
+            <a href="history.html" class="flex items-center gap-3 p-3 sidebar-item-active font-semibold">
+                <i data-lucide="history" class="w-5 h-5"></i> Event History
+            </a>
+            </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-row overflow-hidden">
+        
+        <div class="flex-1 flex flex-col p-8 overflow-y-auto border-r">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Security Event History</h2>
+                    <p class="text-sm text-gray-500">Real-time network intrusion logs and historical analysis engine.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="border border-gray-200 px-4 py-2 rounded-lg text-sm flex items-center gap-2 bg-white">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+                    </button>
+                    <button class="bg-[#936348] text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+                        <i data-lucide="rotate-cw" class="w-4 h-4"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl border mb-6 flex gap-4">
+                <select class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none">
+                    <option>Date: Last 24 Hours</option>
+                </select>
+                <select class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none">
+                    <option>Severity: All Levels</option>
+                </select>
+                <select class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none">
+                    <option>Attack Type: All</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl border overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-gray-50 border-b text-gray-400 uppercase text-[10px] font-bold">
+                        <tr>
+                            <th class="px-6 py-4">Timestamp</th>
+                            <th class="px-6 py-4">Source IP</th>
+                            <th class="px-6 py-4">Destination IP</th>
+                            <th class="px-6 py-4">Attack Category</th>
+                            <th class="px-6 py-4">Severity</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 cursor-pointer transition">
+                            <td class="px-6 py-4 text-gray-500">2023-10-27<br>14:22:01</td>
+                            <td class="px-6 py-4 font-medium">192.168.1.105</td>
+                            <td class="px-6 py-4 text-gray-500">10.0.0.42</td>
+                            <td class="px-6 py-4"><span class="bg-gray-100 px-2 py-1 rounded text-xs font-bold uppercase">SQL Injection</span></td>
+                            <td class="px-6 py-4"><span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-[10px] font-bold">CRITICAL</span></td>
+                            <td class="px-6 py-4 flex items-center gap-2"><span class="w-2 h-2 bg-red-500 rounded-full"></span> Active</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <aside class="w-[450px] bg-white p-6 overflow-y-auto flex-shrink-0">
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-2 text-[#7C4D32]">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                    <h3 class="font-bold text-lg">Detailed View</h3>
+                </div>
+                <button class="text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="space-y-6">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mb-1">Signature ID</p>
+                        <p class="text-sm font-bold">ET SCAN 2010123</p>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-lg border">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase mb-1">Protocol</p>
+                        <p class="text-sm font-bold">TCP / Port 80</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-gray-400 uppercase mb-3 flex justify-between">
+                        Packet Summary <span class="text-[#936348] cursor-pointer">View Raw</span>
+                    </h4>
+                    <div class="bg-[#1A1D21] text-green-400 p-4 rounded-lg code-font text-[11px] leading-relaxed shadow-inner">
+                        <p class="opacity-80 mb-2">0000 00 0c 29 3c d2 b1 00 50 56 c0 00 08 08 00</p>
+                        <p class="mb-2"># [ALERT] Possible SQL Injection Pattern detected:</p>
+                        <p class="text-red-400 font-bold">SELECT * FROM users WHERE '1'='1' --</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#FDF9F6] border border-[#F3E8E2] p-5 rounded-xl">
+                    <h4 class="text-xs font-bold text-[#7C4D32] uppercase mb-4 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Recommended Actions
+                    </h4>
+                    <ul class="space-y-3 text-xs text-gray-700">
+                        <li class="flex gap-2">
+                            <span class="text-green-600">✔</span>
+                            Quarantine source IP 192.168.1.105 at the edge firewall.
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-green-600">✔</span>
+                            Apply Web Application Firewall (WAF) rule #771-SQLi.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <button class="w-full bg-[#936348] text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#7C4D32] transition">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Initiate Mitigation
+                    </button>
+                    <button class="w-full border border-gray-200 py-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-gray-50 transition">
+                        <i data-lucide="slash" class="w-4 h-4"></i> Mark as False Positive
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html> 
