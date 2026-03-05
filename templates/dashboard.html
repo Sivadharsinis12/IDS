@@ -32,10 +32,10 @@
         </div>
 
         <nav class="space-y-2 flex-grow">
-            <a href="/dashboard" class="flex items-center gap-3 p-3 sidebar-item-active font-semibold">
+            <a href="dashboard.html" class="flex items-center gap-3 p-3 sidebar-item-active font-semibold">
                 <i data-lucide="layout-grid" class="w-5 h-5"></i> Dashboard
             </a>
-            <a href="/history" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800 transition">
+            <a href="history.html" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800 transition">
                 <i data-lucide="history" class="w-5 h-5"></i> Event History
             </a>
             <a href="#" class="flex items-center gap-3 p-3 text-gray-500 hover:text-gray-800">
@@ -64,6 +64,16 @@
     <main class="flex-1 flex flex-col overflow-hidden">
         
         <header class="h-16 border-b bg-white flex items-center justify-between px-8 flex-shrink-0">
+            <!-- Red Alert Notification Banner -->
+            <div id="alertBanner" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 z-50 bg-red-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 animate-pulse">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <span class="font-bold">Suspicious Activity Detected!</span>
+                <span id="alertDetails" class="text-sm"></span>
+                <button onclick="closeAlert()" class="ml-2 hover:bg-red-700 rounded p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
             <input type="text" placeholder="Search logs, IPs or alerts..."
                 class="w-96 bg-gray-50 border border-gray-200 rounded-lg px-4 py-2 text-sm">
 
@@ -71,8 +81,8 @@
                 <div class="flex items-center gap-2 bg-green-50 text-green-600 px-3 py-1 rounded-full border border-green-100">
                     <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse-slow"></span>
                     <span class="text-xs font-bold uppercase">Live Monitoring</span>
-                </div>
-                <a href="/history" class="bg-[#936348] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+                </div><div><a href="dashboard.html"></a></div>
+                <a href="history.html" class="bg-[#936348] text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
                     <i data-lucide="history" class="w-4 h-4"></i> View History
                 </a>
                 <button class="border border-gray-200 px-4 py-2 rounded-lg text-sm flex items-center gap-2">
@@ -87,19 +97,19 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="bg-white p-5 rounded-xl border card-shadow">
                         <p class="text-sm text-gray-400">Total Packets</p>
-                        <h2 class="text-3xl font-bold mt-2">1,240,582</h2>
+                        <h2 id="totalPackets" class="text-3xl font-bold mt-2">0</h2>
                     </div>
                     <div class="bg-white p-5 rounded-xl border card-shadow">
                         <p class="text-sm text-gray-400">Suspicious Activities</p>
-                        <h2 class="text-3xl font-bold mt-2 text-orange-500">42</h2>
+                        <h2 id="suspiciousCount" class="text-3xl font-bold mt-2 text-orange-500">0</h2>
                     </div>
                     <div class="bg-white p-5 rounded-xl border card-shadow">
                         <p class="text-sm text-gray-400">Active Alerts</p>
-                        <h2 class="text-3xl font-bold mt-2 text-red-500">12</h2>
+                        <h2 id="alertsCount" class="text-3xl font-bold mt-2 text-red-500">0</h2>
                     </div>
                     <div class="bg-white p-5 rounded-xl border card-shadow">
                         <p class="text-sm text-gray-400">Network Status</p>
-                        <h2 class="text-3xl font-bold mt-2 text-green-600">Stable</h2>
+                        <h2 id="networkStatus" class="text-3xl font-bold mt-2 text-green-600">Stable</h2>
                     </div>
                 </div>
 
@@ -149,6 +159,103 @@
     <script>
         // Lucide Icons initialization
         lucide.createIcons();
+
+        // Fetch and update dashboard metrics
+        async function updateDashboard() {
+            try {
+                const response = await fetch('/api/dashboard');
+                const data = await response.json();
+                
+                // Update stats cards
+                document.getElementById('totalPackets').textContent = data.total_packets.toLocaleString();
+                document.getElementById('suspiciousCount').textContent = data.suspicious;
+                document.getElementById('alertsCount').textContent = data.alerts;
+                document.getElementById('networkStatus').textContent = data.status;
+                
+                // Update status color
+                const statusEl = document.getElementById('networkStatus');
+                if (data.status === 'Stable') {
+                    statusEl.className = 'text-3xl font-bold mt-2 text-green-600';
+                } else {
+                    statusEl.className = 'text-3xl font-bold mt-2 text-red-600';
+                }
+            } catch (e) {
+                console.error('Error fetching dashboard data:', e);
+            }
+        }
+        
+        // Initial fetch
+        updateDashboard();
+        
+        // Poll for updates every 2 seconds
+        setInterval(updateDashboard, 2000);
+
+        // Alert notification function
+        let lastAlertId = 0;
+        
+        function showAlertNotification(alert) {
+            const banner = document.getElementById('alertBanner');
+            const details = document.getElementById('alertDetails');
+            
+            details.textContent = `${alert.src} → ${alert.dst} (Port ${alert.port})`;
+            banner.classList.remove('hidden');
+            
+            // Re-initialize icons for the banner
+            lucide.createIcons();
+            
+            // Play alert sound
+            playAlertSound();
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 10000);
+        }
+        
+        function closeAlert() {
+            document.getElementById('alertBanner').classList.add('hidden');
+        }
+        
+        function playAlertSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 880;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.3;
+                
+                oscillator.start();
+                setTimeout(() => {
+                    oscillator.stop();
+                }, 200);
+            } catch(e) {
+                console.log('Audio not supported');
+            }
+        }
+        
+        // Poll for alerts every 2 seconds
+        setInterval(async () => {
+            try {
+                const response = await fetch('/api/alerts');
+                const data = await response.json();
+                
+                // Check if there's a new alert by comparing IDs
+                if (data.latest_alert_id > lastAlertId) {
+                    lastAlertId = data.latest_alert_id;
+                    
+                    if (data.alerts && data.alerts.length > 0) {
+                        showAlertNotification(data.alerts[0]);
+                    }
+                }
+            } catch (e) {
+                console.error('Error fetching alerts:', e);
+            }
+        }, 2000);
 
         // Chart.js Configuration
         const ctx = document.getElementById('trafficChart').getContext('2d');

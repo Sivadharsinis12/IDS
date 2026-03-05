@@ -1,5 +1,6 @@
 import random, time
 from datetime import datetime
+import threading
 
 traffic_history = []
 latest_events = []
@@ -10,7 +11,13 @@ metrics = {
     "status": "Stable"
 }
 
+# Alert counter for tracking new alerts
+alert_counter = 0
+alert_counter_lock = threading.Lock()
+
 def run_engine():
+    global alert_counter
+    
     while True:
         pps = random.randint(200, 1200)
 
@@ -20,37 +27,31 @@ def run_engine():
         })
         traffic_history[:] = traffic_history[-30:]
 
+        # 40% chance of being blocked (suspicious)
+        is_blocked = random.random() < 0.4
+        
         event = {
             "time": datetime.now().strftime("%H:%M:%S"),
+            "timestamp": datetime.now().isoformat(),  # ISO format for JavaScript
             "src": f"192.168.1.{random.randint(1,255)}",
             "dst": "8.8.8.8",
             "protocol": random.choice(["TCP", "UDP", "HTTP", "HTTPS"]),
             "port": random.choice([22, 53, 80, 443]),
             "size": f"{random.randint(1,20)} KB",
-            "status": random.choice(["Passed", "Blocked"]),
-            "attack": "Suspicious Activity",
-            "severity": "High"
+            "status": "Blocked" if is_blocked else "Passed",
+            "attack": "Suspicious Activity" if is_blocked else "Normal",
+            "severity": "High" if is_blocked else "Low"
         }
 
         latest_events.insert(0, event)
         latest_events[:] = latest_events[:10]
 
         metrics["total_packets"] += pps
-        if event["status"] == "Blocked":
+        if is_blocked:
             metrics["suspicious"] += 1
             metrics["alerts"] += 1
-
-        # Yield flow event
-        yield {"type": "flow", "data": event}
-
-        # If blocked, yield alert event
-        if event["status"] == "Blocked":
-            alert_data = {
-                "type": "HIGH SEVERITY",
-                "title": "Suspicious Connection",
-                "desc": f"Activity detected from {event['src']} on port {event['port']}",
-                "color": "red"
-            }
-            yield {"type": "alert", "data": alert_data}
+            with alert_counter_lock:
+                alert_counter += 1
+                event["alert_id"] = alert_counter
 
         time.sleep(2)
