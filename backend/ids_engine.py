@@ -15,6 +15,16 @@ metrics = {
 alert_counter = 0
 alert_counter_lock = threading.Lock()
 
+# Store all alerts for the API
+alerts_list = []
+
+def get_latest_alert():
+    """Get the latest alert and track the alert ID for the frontend"""
+    global alert_counter
+    if alerts_list:
+        return alerts_list[0]
+    return None
+
 def run_engine():
     global alert_counter
     
@@ -53,5 +63,9 @@ def run_engine():
             with alert_counter_lock:
                 alert_counter += 1
                 event["alert_id"] = alert_counter
+            
+            # Add to alerts list for the API
+            alerts_list.insert(0, event)
+            alerts_list[:] = alerts_list[:50]  # Keep last 50 alerts
 
         time.sleep(2)

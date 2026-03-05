@@ -1,8 +1,14 @@
 from flask import Flask, render_template, jsonify
-from backend.ids_engine import traffic_history, latest_events, metrics, run_engine
+import ids_engine
 import threading
+import os
 
-app = Flask(__name__)
+# Get the project root directory (parent of backend/)
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+app = Flask(__name__, 
+            template_folder=os.path.join(project_root, 'templates'),
+            static_folder=os.path.join(project_root, 'static'))
 
 # Home page
 @app.route("/")
@@ -23,12 +29,22 @@ def history():
 @app.route("/api/dashboard")
 def api_dashboard():
     return jsonify({
-        "total_packets": metrics["total_packets"],
-        "suspicious": metrics["suspicious"],
-        "alerts": metrics["alerts"],
-        "flows": traffic_history[-10:]
+        "total_packets": ids_engine.metrics["total_packets"],
+        "suspicious": ids_engine.metrics["suspicious"],
+        "alerts": ids_engine.metrics["alerts"],
+        "flows": ids_engine.traffic_history[-10:]
+    })
+
+# API for alerts - returns latest alert for red alert notification
+@app.route("/api/alerts")
+def api_alerts():
+    latest_alert = ids_engine.get_latest_alert()
+    return jsonify({
+        "alerts": ids_engine.alerts_list[:10],
+        "latest_alert_id": ids_engine.alert_counter,
+        "latest_alert": latest_alert
     })
 
 if __name__ == "__main__":
-    threading.Thread(target=run_engine, daemon=True).start()
+    threading.Thread(target=ids_engine.run_engine, daemon=True).start()
     app.run(debug=True, port=5500)
